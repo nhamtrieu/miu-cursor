@@ -11,6 +11,8 @@ bám vào khi kéo thả, rình nút bấm, gõ phím cùng bạn, chóng mặt 
 | Windows | 10 trở lên | Mở và hiện hình đúng trên máy thử của GitHub, **chưa thử thao tác chuột** |
 | macOS | 13 trở lên, Intel hoặc Apple Silicon | Mở và hiện hình đúng trên máy thử của GitHub, **chưa thử thao tác chuột** |
 
+Giao diện có tiếng Việt và tiếng Anh, mặc định theo ngôn ngữ của máy; đổi ở đầu phần Cài đặt.
+
 ## Chạy
 
 ```sh

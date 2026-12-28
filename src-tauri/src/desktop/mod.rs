@@ -24,7 +24,8 @@ pub use macos::Desktop;
 
 pub type Result<T, E = Box<dyn std::error::Error + Send + Sync>> = std::result::Result<T, E>;
 
-const ALREADY_RUNNING: &str = "Miu Cursor đang chạy rồi (xem biểu tượng trên khay hệ thống).";
+const ALREADY_RUNNING: &str = "Miu Cursor đang chạy rồi (xem biểu tượng trên khay hệ thống).\n\
+     Miu Cursor is already running (look for its tray icon).";
 
 /// Con trỏ gốc đang có ý nghĩa gì. Khớp với `CursorKind` trong src/engine/input.ts.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize)]

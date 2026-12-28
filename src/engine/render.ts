@@ -1,4 +1,5 @@
 import { ANIMALS, type Animal, type Coat } from "./coats.ts";
+import type { Lang } from "./text.ts";
 import { TAU, clamp, type Pose } from "./pose.ts";
 
 /**
@@ -65,6 +66,8 @@ export interface DrawOptions {
   coat: Coat;
   yaw: number;
   time: number;
+  /** Ngôn ngữ của bong bóng thoại. */
+  lang?: Lang;
   outline?: boolean;
   shadow?: boolean;
 }
@@ -433,7 +436,7 @@ export function drawCat(ctx: Ctx, p: Pose, opt: DrawOptions) {
   }
   ctx.globalAlpha = 1;
 
-  drawEffects(ctx, p, vHead, time, animal.says);
+  drawEffects(ctx, p, vHead, time, animal.says[opt.lang ?? "vi"]);
 }
 
 type FaceDecal = (az: number, el: number, draw: (ctx: Ctx) => void) => void;

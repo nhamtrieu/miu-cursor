@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>Cài đặt Miu Cursor</title>
+<title data-en="Miu Cursor Settings">Cài đặt Miu Cursor</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
   :root {
@@ -16,7 +16,7 @@
   body { margin: 0 auto; padding: 18px; max-width: 640px; box-sizing: border-box; }
   h2 { font-size: 14px; margin: 20px 4px 8px; }
   section { background: var(--card); border-radius: 14px; padding: 4px 16px; }
-  label.row { display: flex; align-items: center; gap: 14px; min-height: 46px; border-top: 1px solid var(--line); }
+  label.row { display: flex; align-items: center; gap: 14px; min-height: 34px; padding: 6px 0; border-top: 1px solid var(--line); }
   label.row:first-child { border-top: 0; }
   label.row > span:first-child { flex: 1; }
   small { display: block; color: var(--soft); font-size: 12px; }
@@ -42,6 +42,9 @@
   }
   .coats button[aria-pressed=true] { border-color: var(--accent); }
   .coats canvas { width: 100%; max-width: 110px; aspect-ratio: 1; display: block; margin: auto; }
+  select {
+    font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px;
+  }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   #clips { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
   #clips label.row:nth-child(2) { border-top: 0; }
@@ -51,13 +54,14 @@
 </head>
 <body>
 <main>
+  <section id="language"></section>
   <div id="animals"></div>
-  <h2>Hiển thị</h2><section id="cat"></section>
-  <h2>Con trỏ</h2><section id="pointer"></section>
-  <h2>Âm thanh</h2><section id="sound"></section>
-  <h2>Hành động</h2><section id="clips"></section>
+  <h2 data-en="Display">Hiển thị</h2><section id="cat"></section>
+  <h2 data-en="Pointer">Con trỏ</h2><section id="pointer"></section>
+  <h2 data-en="Sound">Âm thanh</h2><section id="sound"></section>
+  <h2 data-en="Actions">Hành động</h2><section id="clips"></section>
 </main>
-<footer><span id="hotkey">Ctrl+Alt+M: bật / tạm dừng</span><button id="reset">Về mặc định</button></footer>
+<footer><span id="hotkey" data-en="Ctrl+Alt+M: show / pause">Ctrl+Alt+M: bật / tạm dừng</span><button id="reset" data-en="Reset to defaults">Về mặc định</button></footer>
 <script type="module" src="/src/app/settings.ts"></script>
 </body>
 </html>

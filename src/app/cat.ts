@@ -7,8 +7,9 @@ import type { InputState } from "../engine/input.ts";
 import { drawPaw, drawYarn } from "../engine/props.ts";
 import { drawCat } from "../engine/render.ts";
 import { Sounds } from "../engine/sounds.ts";
+import type { Lang } from "../engine/text.ts";
 import { Yarn, type Rect } from "../engine/yarn.ts";
-import { load, onChange, save, type Settings } from "./settings-store.ts";
+import { langOf, load, onChange, save, type Settings } from "./settings-store.ts";
 
 /** Kích thước cửa sổ (px CSS) và chỗ con vật đứng trong đó. Khớp với CAT_WINDOW ở main.rs. */
 const WINDOW = { w: 440, h: 400, footX: 220, footY: 290 };
@@ -54,8 +55,13 @@ async function sendPicture(id: string, w: number, h: number, hotX: number, hotY:
 const active = () => !settings.paused && !(fullscreen && settings.hideOnFullscreen);
 const syncMode = () => invoke("set_mode", { mode: { active: active(), replace: settings.replacePointer } });
 
+let lang: Lang | null = null;
 async function apply(next: Settings) {
   settings = next;
+  if (lang !== langOf(settings)) {
+    lang = langOf(settings);
+    await invoke("set_language", { lang });
+  }
   sounds.enabled = settings.sound;
   sounds.volume = settings.volume;
   sounds.voice = ANIMALS[COATS[settings.coat].animal].voice;
@@ -135,6 +141,7 @@ async function loop() {
       ctx.scale(settings.scale * unit, settings.scale * unit);
       drawCat(ctx, brain.pose, {
         coat: COATS[settings.coat], yaw: brain.yaw, time: now / 1000, outline: settings.outline, shadow: settings.shadow,
+        lang: langOf(settings),
       });
     }
     await showYarn();

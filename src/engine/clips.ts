@@ -1,4 +1,5 @@
 import { TAU, blendPose, clamp, makePose, smooth, type Pose, type PosePatch } from "./pose.ts";
+import type { Text } from "./text.ts";
 
 /** Mọi hành động của mèo. `t` = số giây kể từ lúc bắt đầu. */
 export interface ClipInput {
@@ -20,7 +21,7 @@ export interface ClipInput {
 }
 
 export interface Clip {
-  label: string;
+  label: Text;
   /** Có `duration` = chạy một lần rồi thôi. */
   duration?: number;
   /** Tốc độ trộn từ tư thế trước sang (1/giây). */
@@ -76,14 +77,14 @@ function rollLift(p: Pose, tumble: number) {
 
 export const CLIPS = {
   idle: {
-    label: "Đứng",
+    label: { vi: "Đứng", en: "Stand" },
     pose: ({ t }) => ({
       headY: 37 + breathe(t), chestY: 19 + breathe(t) * 0.5, tailSway: sin(t * 1.7) * 0.4,
       earL: bump(t % 5.3, 3, 3.18) * 0.5,
     }),
   },
   sit: {
-    label: "Ngồi",
+    label: { vi: "Ngồi", en: "Sit" },
     blend: 9,
     pose: ({ t }) => ({
       ...SIT, headY: 40 + breathe(t), tailSway: 1.25 + sin(t * 1.3) * 0.2,
@@ -91,7 +92,7 @@ export const CLIPS = {
     }),
   },
   groom: {
-    label: "Liếm chân",
+    label: { vi: "Liếm chân", en: "Groom" },
     duration: 3.2,
     blend: 9,
     ownsHead: true,
@@ -104,7 +105,7 @@ export const CLIPS = {
     },
   },
   walk: {
-    label: "Đi",
+    label: { vi: "Đi", en: "Walk" },
     blend: 14,
     pose: ({ gait, run }) => {
       const reach = 6 + run * 6, step = 5 + run * 4;
@@ -123,10 +124,10 @@ export const CLIPS = {
       };
     },
   },
-  swatLeft: { label: "Click trái", duration: 0.36, blend: 40, pose: ({ t }) => swat(t, 1) },
-  swatRight: { label: "Click phải", duration: 0.36, blend: 40, pose: ({ t }) => swat(t, -1) },
+  swatLeft: { label: { vi: "Click trái", en: "Left click" }, duration: 0.36, blend: 40, pose: ({ t }) => swat(t, 1) },
+  swatRight: { label: { vi: "Click phải", en: "Right click" }, duration: 0.36, blend: 40, pose: ({ t }) => swat(t, -1) },
   pounce: {
-    label: "Click giữa",
+    label: { vi: "Click giữa", en: "Middle click" },
     duration: 0.5,
     blend: 34,
     pose: ({ t }) => {
@@ -139,7 +140,7 @@ export const CLIPS = {
     },
   },
   roll: {
-    label: "Cuộn",
+    label: { vi: "Cuộn", en: "Scroll" },
     blend: 26,
     ownsHead: true,
     pose: ({ tumble, tuck, rollSide }) => {
@@ -149,7 +150,7 @@ export const CLIPS = {
     },
   },
   hold: {
-    label: "Kéo thả",
+    label: { vi: "Kéo thả", en: "Drag" },
     blend: 16,
     pose: ({ t, swing }) => ({
       hipY: 15, hipZ: -3, chestY: 29, chestZ: 2, headY: 45, headZ: 6, lift: 3,
@@ -159,7 +160,7 @@ export const CLIPS = {
     }),
   },
   stalk: {
-    label: "Rình nút bấm",
+    label: { vi: "Rình nút bấm", en: "Stalk buttons" },
     blend: 12,
     pose: ({ t }) => {
       const wiggle = sin(t * 15) * smooth((t % 2.2) - 0.7) * smooth(2.2 - (t % 2.2));
@@ -171,7 +172,7 @@ export const CLIPS = {
     },
   },
   type: {
-    label: "Gõ phím",
+    label: { vi: "Gõ phím", en: "Typing" },
     blend: 12,
     pose: ({ t, tap, tapSide }) => ({
       ...SIT, headPitch: -0.1, headY: 39 + breathe(t) - tap * 0.8, headTilt: tapSide * tap * 0.05,
@@ -179,7 +180,7 @@ export const CLIPS = {
     }),
   },
   load: {
-    label: "Đang tải",
+    label: { vi: "Đang tải", en: "Loading" },
     blend: 10,
     ownsHead: true,
     pose: ({ t }) => ({
@@ -188,7 +189,7 @@ export const CLIPS = {
     }),
   },
   purr: {
-    label: "Lắc nhẹ",
+    label: { vi: "Lắc nhẹ", en: "Gentle shake" },
     duration: 2.6,
     blend: 10,
     ownsHead: true,
@@ -201,7 +202,7 @@ export const CLIPS = {
     },
   },
   dizzy: {
-    label: "Lắc mạnh",
+    label: { vi: "Lắc mạnh", en: "Hard shake" },
     duration: 3.6,
     blend: 20,
     ownsHead: true,
@@ -217,7 +218,7 @@ export const CLIPS = {
     },
   },
   meow: {
-    label: "Kêu",
+    label: { vi: "Kêu", en: "Make a sound" },
     duration: 1,
     blend: 18,
     ownsHead: true,
@@ -227,7 +228,7 @@ export const CLIPS = {
     },
   },
   refuse: {
-    label: "Bị cấm",
+    label: { vi: "Bị cấm", en: "Not allowed" },
     blend: 12,
     ownsHead: true,
     pose: ({ t }) => ({
@@ -235,7 +236,7 @@ export const CLIPS = {
     }),
   },
   yawn: {
-    label: "Ngáp",
+    label: { vi: "Ngáp", en: "Yawn" },
     duration: 1.8,
     blend: 8,
     ownsHead: true,
@@ -245,7 +246,7 @@ export const CLIPS = {
     },
   },
   sleep: {
-    label: "Ngủ",
+    label: { vi: "Ngủ", en: "Sleep" },
     blend: 4,
     ownsHead: true,
     pose: ({ t }) => {
@@ -258,7 +259,7 @@ export const CLIPS = {
     },
   },
   stretch: {
-    label: "Vươn vai",
+    label: { vi: "Vươn vai", en: "Stretch" },
     duration: 1.1,
     blend: 12,
     ownsHead: true,

@@ -2,8 +2,13 @@ import { emit, listen } from "@tauri-apps/api/event";
 import { CLIPS, type ClipName } from "../engine/clips.ts";
 import { COATS, type CoatId } from "../engine/coats.ts";
 import { clamp } from "../engine/pose.ts";
+import type { Lang } from "../engine/text.ts";
+
+export const LANGUAGES = ["auto", "vi", "en"] as const;
 
 export interface Settings {
+  /** "auto" = theo ngôn ngữ của máy. */
+  language: (typeof LANGUAGES)[number];
   paused: boolean;
   coat: CoatId;
   scale: number;
@@ -21,6 +26,7 @@ export interface Settings {
 }
 
 export const DEFAULTS: Settings = {
+  language: "auto",
   paused: false, coat: "tamthe", scale: 1, outline: true, shadow: true, replacePointer: true,
   pawColor: "#d64550", pawSize: 22, yarn: true, sound: true, volume: 0.35, sleepAfter: 30,
   hideOnFullscreen: true, disabled: [],
@@ -42,6 +48,9 @@ export function sanitize(raw: unknown): Settings {
   for (const key of Object.keys(DEFAULTS) as (keyof Settings)[]) {
     if (typeof src[key] === typeof DEFAULTS[key]) Object.assign(out, { [key]: src[key] });
   }
+  // Bản trước 0.3 chỉ có tiếng Việt: ai đang dùng thì giữ nguyên
+  if (!("language" in src)) out.language = "vi";
+  if (!LANGUAGES.includes(out.language)) out.language = "auto";
   if (!(out.coat in COATS)) out.coat = DEFAULTS.coat;
   if (!/^#[0-9a-f]{6}$/i.test(out.pawColor)) out.pawColor = DEFAULTS.pawColor;
   out.scale = clamp(out.scale || 1, 0.6, 2);
@@ -50,6 +59,11 @@ export function sanitize(raw: unknown): Settings {
   out.sleepAfter = clamp(out.sleepAfter || 30, 5, 600);
   out.disabled = Array.isArray(out.disabled) ? out.disabled.filter((name) => name in CLIPS) : [];
   return out;
+}
+
+export function langOf({ language }: Settings): Lang {
+  if (language !== "auto") return language;
+  return navigator.language.toLowerCase().startsWith("vi") ? "vi" : "en";
 }
 
 export function load(): Settings {

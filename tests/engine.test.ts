@@ -191,13 +191,13 @@ test("mọi bộ lông hợp lệ: đúng loài, màu dạng #rrggbb, tên khôn
   const names = new Set<string>();
   for (const [id, coat] of Object.entries(COATS)) {
     assert.ok(coat.animal in ANIMALS, id);
-    names.add(coat.name);
+    names.add(coat.name.vi).add(`en ${coat.name.en}`);
     for (const [key, value] of Object.entries(coat)) {
       if (["animal", "name", "pattern"].includes(key)) continue;
       assert.match(value, /^#[0-9a-f]{6}$/, `${id}.${key}`);
     }
   }
-  assert.equal(names.size, Object.keys(COATS).length);
+  assert.equal(names.size, 2 * Object.keys(COATS).length);
   const used = new Set(Object.values(COATS).map((coat) => coat.animal));
   assert.equal(used.size, Object.keys(ANIMALS).length, "loài nào cũng có ít nhất một bộ lông");
 });

@@ -14,7 +14,7 @@ const query = new URLSearchParams(location.search);
 const stage = document.querySelector<HTMLCanvasElement>("#stage")!;
 const sheet = document.querySelector<HTMLElement>("#sheet")!;
 const coatPicker = document.querySelector<HTMLSelectElement>("#coat")!;
-for (const [id, coat] of Object.entries(COATS)) coatPicker.add(new Option(coat.name, id));
+for (const [id, coat] of Object.entries(COATS)) coatPicker.add(new Option(coat.name.vi, id));
 coatPicker.value = query.get("coat") ?? "tamthe";
 const coat = () => COATS[coatPicker.value as CoatId];
 
@@ -49,7 +49,7 @@ const cells = (Object.keys(CLIPS) as ClipName[]).map((name) => {
   canvas.width = 300;
   canvas.height = 280;
   const caption = document.createElement("figcaption");
-  caption.textContent = clip(name).label;
+  caption.textContent = clip(name).label.vi;
   figure.append(canvas, caption);
   figure.onclick = () => brain.play(name);
   sheet.append(figure);

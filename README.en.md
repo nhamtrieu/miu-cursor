@@ -14,7 +14,7 @@ Choose from 25 looks: 12 cats, plus dogs, shibas, foxes, rabbits, bears and hams
 | Windows | 10 or later | Starts and draws correctly on GitHub's test machine; **mouse interaction not tested yet** |
 | macOS | 13 or later, Intel or Apple Silicon | Starts and draws correctly on GitHub's test machine; **mouse interaction not tested yet** |
 
-The app's interface is currently in Vietnamese only.
+The app's interface is in English and Vietnamese. It follows your system language; you can change it at the top of Settings.
 
 ## Running
 

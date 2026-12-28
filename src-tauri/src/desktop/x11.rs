@@ -73,7 +73,8 @@ impl Desktop {
     pub fn open() -> Result<Self> {
         if std::env::var_os("WAYLAND_DISPLAY").is_some() {
             return Err("Miu Cursor chỉ chạy trên phiên X11: Wayland không cho ứng dụng theo dõi chuột toàn màn hình.\n\
-                 Hãy đăng xuất, bấm biểu tượng bánh răng và chọn “Ubuntu on Xorg”.".into());
+                 Hãy đăng xuất, bấm biểu tượng bánh răng và chọn “Ubuntu on Xorg”.\n\
+                 Miu Cursor only runs in an X11 session: sign out and pick “Ubuntu on Xorg”.".into());
         }
         let (conn, screen_index) = x11rb::connect(None)?;
         let screen = conn.setup().roots[screen_index].clone();

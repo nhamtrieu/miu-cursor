@@ -1,6 +1,6 @@
 [package]
 name = "miu-cursor"
-version = "0.2.0"
+version = "0.3.0"
 description = "Biến con trỏ chuột thành một con vật nhỏ biết tương tác"
 edition = "2024"
 
