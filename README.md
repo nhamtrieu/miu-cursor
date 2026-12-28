@@ -1,13 +1,15 @@
 # Miu Cursor
 
+**Tiếng Việt** | [English](README.en.md)
+
 Biến con trỏ chuột thành một con vật nhỏ sống trên desktop (12 màu mèo, cùng chó, shiba, cáo, thỏ, gấu, hamster): đi theo chuột, vung chân khi click, lăn tròn khi cuộn,
 bám vào khi kéo thả, rình nút bấm, gõ phím cùng bạn, chóng mặt khi bị lắc mạnh và ngủ khi để yên.
 
 | Hệ điều hành | Yêu cầu | Trạng thái |
 | --- | --- | --- |
 | Linux | Phiên **X11** (Ubuntu: chọn "Ubuntu on Xorg"). Wayland không cho ứng dụng theo dõi chuột toàn màn hình | Dùng hằng ngày |
-| Windows | 10 trở lên | Biên dịch được, **chưa chạy thử trên máy thật** |
-| macOS | 13 trở lên, Intel hoặc Apple Silicon | Mới qua kiểm tra kiểu, **chưa chạy thử trên máy thật** |
+| Windows | 10 trở lên | Mở và hiện hình đúng trên máy thử của GitHub, **chưa thử thao tác chuột** |
+| macOS | 13 trở lên, Intel hoặc Apple Silicon | Mở và hiện hình đúng trên máy thử của GitHub, **chưa thử thao tác chuột** |
 
 ## Chạy
 
@@ -23,7 +25,7 @@ Trang thử trong trình duyệt: `pnpm dev` rồi mở http://localhost:1430/pl
 
 Ctrl+Alt+M bật / tạm dừng. Các mục khác nằm ở biểu tượng trên khay hệ thống. `miu-cursor --settings` mở luôn cài đặt.
 
-Không đóng gói chéo được: bản cho macOS phải build trên macOS. `.github/workflows/build.yml` build cả ba hệ trên GitHub
+Bản cho macOS phải build trên macOS. `.github/workflows/build.yml` build cả ba hệ trên GitHub
 và chạy thử 15 giây trên Windows và macOS (xem `smoke.png` trong Artifacts).
 
 ## Khác nhau giữa các hệ điều hành
@@ -51,7 +53,7 @@ Không cài thì mèo tạm biến mất trong Overview, còn con trỏ thật t
 
 - `src/engine/` – TypeScript thuần, không biết gì về Tauri
   - `pose.ts` tư thế, `clips.ts` từng hành động, `render.ts` bộ xương 2.5D → Canvas 2D
-  - `brain.ts` chọn hành động và di chuyển, `shake.ts` nhận diện lắc, `yarn.ts` cuộn len, `sounds.ts` âm thanh tổng hợp
+  - `coats.ts` loài và bộ lông, `brain.ts` chọn hành động và di chuyển, `shake.ts` nhận diện lắc, `yarn.ts` cuộn len, `sounds.ts` âm thanh tổng hợp
 - `src/app/` – cửa sổ mèo, cửa sổ cài đặt, trang thử
 - `src-tauri/src/desktop/` – phần native, mỗi hệ một `Desktop` cùng bộ hàm: `x11.rs` (kèm `x11_cursor.rs` đoán loại con
   trỏ từ hình), `windows.rs`, `macos.rs`; kiểu dùng chung ở `mod.rs`
