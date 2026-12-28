@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Cài đặt Miu Cursor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: light-dark(#efe9ee, #242028); --card: light-dark(#fff, #302b35); --ink: light-dark(#3b3340, #efe8f0);
+    --soft: light-dark(#7a6f80, #a99fb0); --line: light-dark(#e2d9e2, #453e4b); --accent: #d64550;
+    --off: light-dark(#a89dac, #6b6173);
+    font: 500 14px/1.45 Ubuntu, system-ui, sans-serif; color: var(--ink); background: var(--bg);
+    accent-color: var(--accent);
+  }
+  body { margin: 0 auto; padding: 18px; max-width: 640px; box-sizing: border-box; }
+  h2 { font-size: 14px; margin: 20px 4px 8px; }
+  section { background: var(--card); border-radius: 14px; padding: 4px 16px; }
+  label.row { display: flex; align-items: center; gap: 14px; min-height: 46px; border-top: 1px solid var(--line); }
+  label.row:first-child { border-top: 0; }
+  label.row > span:first-child { flex: 1; }
+  small { display: block; color: var(--soft); font-size: 12px; }
+  input[type=range] { width: 170px; }
+  /* Công tắc tự vẽ: ô chọn mặc định của mỗi hệ điều hành một kiểu */
+  input[type=checkbox] {
+    appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 38px; height: 22px; margin: 0;
+    border-radius: 11px; background: var(--off); cursor: pointer; transition: background .16s;
+  }
+  input[type=checkbox]::before {
+    content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%;
+    background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .3); transition: transform .16s;
+  }
+  input[type=checkbox]:checked { background: var(--accent); }
+  input[type=checkbox]:checked::before { transform: translateX(16px); }
+  @media (prefers-reduced-motion: reduce) { input[type=checkbox], input[type=checkbox]::before { transition: none; } }
+  input[type=color] { width: 44px; height: 28px; padding: 0; border: 0; background: none; }
+  output { width: 48px; text-align: right; color: var(--soft); font-variant-numeric: tabular-nums; }
+  .coats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .coats button {
+    font: inherit; color: inherit; background: var(--card); border: 2px solid transparent; border-radius: 14px;
+    padding: 6px 4px 10px; cursor: pointer;
+  }
+  .coats button[aria-pressed=true] { border-color: var(--accent); }
+  .coats canvas { width: 100%; max-width: 110px; aspect-ratio: 1; display: block; margin: auto; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #clips { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  #clips label.row:nth-child(2) { border-top: 0; }
+  footer { display: flex; justify-content: space-between; align-items: center; margin: 18px 4px 4px; color: var(--soft); }
+  footer button { font: inherit; color: var(--ink); background: var(--card); border: 0; border-radius: 10px; padding: 9px 14px; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <div id="animals"></div>
+  <h2>Hiển thị</h2><section id="cat"></section>
+  <h2>Con trỏ</h2><section id="pointer"></section>
+  <h2>Âm thanh</h2><section id="sound"></section>
+  <h2>Hành động</h2><section id="clips"></section>
+</main>
+<footer><span id="hotkey">Ctrl+Alt+M: bật / tạm dừng</span><button id="reset">Về mặc định</button></footer>
+<script type="module" src="/src/app/settings.ts"></script>
+</body>
+</html>

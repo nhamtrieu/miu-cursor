@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <g stroke="#54434a" stroke-width="16" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M92 220 84 62q0-16 16-8l120 78z" fill="#4a4048"/>
+    <path d="m420 220 8-158q0-16-16-8l-120 78z" fill="#e8924a"/>
+    <ellipse cx="256" cy="292" rx="204" ry="178" fill="#fbf4e8"/>
+  </g>
+  <clipPath id="h"><ellipse cx="256" cy="292" rx="196" ry="170"/></clipPath>
+  <g clip-path="url(#h)"><circle cx="410" cy="170" r="104" fill="#e8924a"/><circle cx="106" cy="166" r="92" fill="#4a4048"/></g>
+  <g fill="#7fb069" stroke="#54434a" stroke-width="12"><ellipse cx="174" cy="300" rx="42" ry="50"/><ellipse cx="338" cy="300" rx="42" ry="50"/></g>
+  <g fill="#1c1620"><ellipse cx="176" cy="302" rx="25" ry="40"/><ellipse cx="336" cy="302" rx="25" ry="40"/></g>
+  <g fill="#fff"><circle cx="164" cy="284" r="12"/><circle cx="324" cy="284" r="12"/></g>
+  <path d="M238 356q18-7 36 0-7 22-18 25-11-3-18-25z" fill="#e58291"/>
+  <path d="M212 384q20 28 44 0 24 28 44 0" fill="none" stroke="#54434a" stroke-width="10" stroke-linecap="round"/>
+</svg>

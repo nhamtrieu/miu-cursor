@@ -1,0 +1,6 @@
+{
+  "uuid": "miu-cursor@nham",
+  "name": "Miu Cursor",
+  "description": "Giữ mèo của Miu Cursor hiện trên màn hình khi mở Overview (phím Super).",
+  "shell-version": ["46"]
+}

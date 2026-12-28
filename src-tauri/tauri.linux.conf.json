@@ -1,0 +1,16 @@
+{
+  "bundle": {
+    "targets": [
+      "deb",
+      "appimage"
+    ],
+    "linux": {
+      "deb": {
+        "files": {
+          "/usr/share/gnome-shell/extensions/miu-cursor@nham/extension.js": "../gnome-extension/miu-cursor@nham/extension.js",
+          "/usr/share/gnome-shell/extensions/miu-cursor@nham/metadata.json": "../gnome-extension/miu-cursor@nham/metadata.json"
+        }
+      }
+    }
+  }
+}

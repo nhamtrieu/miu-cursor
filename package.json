@@ -1,0 +1,22 @@
+{
+  "name": "miu-cursor",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "test": "node --test tests/*.test.ts",
+    "tauri": "tauri",
+    "extension:install": "mkdir -p ~/.local/share/gnome-shell/extensions && cp -r gnome-extension/miu-cursor@nham ~/.local/share/gnome-shell/extensions/"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "@types/node": "^24",
+    "typescript": "~6.0.3",
+    "vite": "^8.0.16"
+  }
+}

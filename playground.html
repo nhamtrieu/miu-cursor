@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Miu · trang thử</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { font: 500 14px/1.4 Ubuntu, system-ui, sans-serif; color: #3b3340; background: #e9e4ea; }
+  body { margin: 0; min-height: 100vh; }
+  header { display: flex; gap: 10px; align-items: center; padding: 14px 20px; flex-wrap: wrap; }
+  h1 { font-size: 17px; margin: 0 auto 0 0; }
+  button, select, a.chip, input { font: inherit; color: inherit; background: #fff; border: 0; border-radius: 10px; padding: 8px 12px; }
+  button, a.chip { cursor: pointer; }
+  [data-kind=busy] { cursor: wait; } [data-kind=no] { cursor: not-allowed; }
+  #sheet { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; padding: 0 20px 20px; }
+  figure { margin: 0; text-align: center; }
+  figure canvas { width: 150px; height: 140px; }
+  #stage { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Miu · trang thử</h1>
+  <button>Nút bấm</button><a class="chip" href="#x">Liên kết</a>
+  <button data-kind="busy">Đang tải</button><button data-kind="no">Bị cấm</button>
+  <input placeholder="Gõ thử vào đây">
+  <select id="coat"></select>
+</header>
+<main id="sheet"></main>
+<canvas id="stage"></canvas>
+<script type="module" src="/src/app/playground.ts"></script>
+</body>
+</html>
